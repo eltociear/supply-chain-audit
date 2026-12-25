@@ -21,6 +21,15 @@
       "category": "security"
     },
     {
+      "name": "secrets-audit",
+      "source": {
+        "source": "github",
+        "repo": "eltociear/secrets-audit-mcp"
+      },
+      "description": "Finds leaked API keys, tokens and private keys in files, without printing them.",
+      "category": "security"
+    },
+    {
       "name": "aur-audit",
       "source": {
         "source": "git-subdir",

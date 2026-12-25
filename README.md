@@ -49,7 +49,8 @@ in its own isolated `python -I` subprocess - `sca` never imports them.
 
 Not on PyPI yet, so `pip install supply-chain-audit` does not work. The same marketplace also has
 each scanner as its own plugin (`npm-audit`, `pypi-audit`, `vsix-audit` ...) and
-[`skill-audit`](https://github.com/eltociear/skill-audit-mcp) for agent skills.
+[`skill-audit`](https://github.com/eltociear/skill-audit-mcp) for agent skills and
+[`secrets-audit`](https://github.com/eltociear/secrets-audit-mcp) for leaked keys.
 
 The wheel is pure Python with zero dependencies and carries the same vendored scanners (under
 `sca_scanners/` in site-packages, found automatically; `SCA_SCANNER_DIR` overrides). The

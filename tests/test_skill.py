@@ -50,7 +50,7 @@ class SkillTest(unittest.TestCase):
 
     def test_marketplace_lists_every_scanner(self):
         names = {p["name"] for p in json.loads(read(".claude-plugin", "marketplace.json"))["plugins"]}
-        self.assertEqual(names, set(SKILLS) | {"supply-chain-audit", "skill-audit"})
+        self.assertEqual(names, set(SKILLS) | {"supply-chain-audit", "skill-audit", "secrets-audit"})
         self.assertEqual(set(SKILLS), {a["repo"] for a in sca.ADAPTERS.values()})
 
 
