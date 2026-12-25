@@ -3,195 +3,195 @@
   "aur-audit": {
    "repo": "eltociear/aur-audit",
    "url": "https://github.com/eltociear/aur-audit",
-   "commit": "649d438ccd00244354e0343489654f8c83636e4a",
+   "commit": "0e07b82ad06c8ac066d7c1029d204153a1474194",
    "script": "aur_audit.py",
-   "sha256": "d38d3ea4a31e10c379bb242491fe0d6d5e0aa8d11f7c79f64c209ad37a2e0c08",
-   "synced_at": "2026-11-27T15:31:16Z"
+   "sha256": "3bbaf37a471f9ab69ef87f3f058476ec626374c20ccc0afa5da9bbfed7dd7918",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "blender-audit": {
    "repo": "eltociear/blender-audit",
    "url": "https://github.com/eltociear/blender-audit",
-   "commit": "ff5c4afa1f981f6c2da1bc2d1805d072442c7222",
+   "commit": "1e685188d8fda74f6b6ce5fa78ad5c57419ecae9",
    "script": "blender_audit.py",
-   "sha256": "86da03e42c64f87017dc02e88b21fbb3120091290fc47eda4d44c9bbc7dfc2ff",
-   "synced_at": "2026-11-27T15:31:17Z"
+   "sha256": "e499124c0d526996cebe69dd6dea6866386e7684386f9433f7863aa9fcd68ca9",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "browserext-audit": {
    "repo": "eltociear/browserext-audit",
    "url": "https://github.com/eltociear/browserext-audit",
-   "commit": "c9ef8c57e7023001e4963cf021d7b2241e9f667c",
+   "commit": "99178663b5f1ca8f39e2d7ceb3607f41aae079b9",
    "script": "browserext_audit.py",
-   "sha256": "300d28467f9e32584e5bf067244325c1b40c134c94e4de28616256a05b0099c1",
-   "synced_at": "2026-11-27T15:31:18Z"
+   "sha256": "5e7719e8e0446e61d74b097b62d6830108f281484656d7d8da5573c4fd0f945d",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "comfyui-audit": {
    "repo": "eltociear/comfyui-audit",
    "url": "https://github.com/eltociear/comfyui-audit",
-   "commit": "fca829744d2bd1b1f1e3051903f44576f0f7bcd4",
+   "commit": "1eec2ff57321ede5bf48a4b5bb5e15b70917d600",
    "script": "comfyui_audit.py",
-   "sha256": "6067d29d1b2ba5618c3ffbcb59903d6656d42cf8d1d75ddb9cf464d42b332a13",
-   "synced_at": "2026-11-27T15:31:18Z"
+   "sha256": "89e2307ac16a58a336a04f6410729e45144c37ef0298dcda6ba7f44473167e6d",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "crate-audit": {
    "repo": "eltociear/crate-audit",
    "url": "https://github.com/eltociear/crate-audit",
-   "commit": "824b5e4f23f9f5b4f06b4117215a74796d041241",
+   "commit": "2a1da5c706384694d357b928d99bf160a12b3882",
    "script": "crate_audit.py",
-   "sha256": "d57227d7ed27a8cc753f1fc7fe47751bb0727e26b10868f507eb90f799ec3997",
-   "synced_at": "2026-11-27T15:31:19Z"
+   "sha256": "d30f36656417cb11836bc63fbb407d1f3a069bbb4d861b859c439a96d711cd0c",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "gha-audit": {
    "repo": "eltociear/gha-audit",
    "url": "https://github.com/eltociear/gha-audit",
-   "commit": "4d694584c6746f2589b38da7a3b1af3cdee81b55",
+   "commit": "a2a8e426939b05962375b4602fb56072bb8e9bf5",
    "script": "gha_audit.py",
-   "sha256": "b7ef9940d835a3af4ec386a71d5fbbd57f7dbf9b47c0659713aaabc82ec004af",
-   "synced_at": "2026-11-27T15:31:23Z"
+   "sha256": "1fc649683ca6d553cb97320bb886ef6005a7a219c0c7b1541a8fc4f887fb43b5",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "gomod-audit": {
    "repo": "eltociear/gomod-audit",
    "url": "https://github.com/eltociear/gomod-audit",
-   "commit": "cab5376de03ca12b5e836d378bffbde078fefe2f",
+   "commit": "1b0bae9add133bf67695b5e2a56ac9fc0b34d36f",
    "script": "gomod_audit.py",
-   "sha256": "c27415df165a8e6539e52425feb6058db080eb986378cbd68f4e525d6090ab90",
-   "synced_at": "2026-11-27T15:31:24Z"
+   "sha256": "b36809a1f2b9ff34bc52164bd232c094d5a49143a456ec654df325c2c95afb5c",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "hacs-audit": {
    "repo": "eltociear/hacs-audit",
    "url": "https://github.com/eltociear/hacs-audit",
-   "commit": "95a24b78468ea70bda995ce2369aa7f6806967cd",
+   "commit": "fb8c2f4236c6b0967a619648251aa199af3ab711",
    "script": "hacs_audit.py",
-   "sha256": "9c7dcf9d7084aab265fef64d0aa45cf11b935e965c434884d94194c09f007115",
-   "synced_at": "2026-11-27T15:31:25Z"
+   "sha256": "550f713d6e6ba19e1d64b549697450f8deaa9fc2db1ebc6c821a799909a26293",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "hf-code-audit": {
    "repo": "eltociear/hf-code-audit",
    "url": "https://github.com/eltociear/hf-code-audit",
-   "commit": "ce0c52ab8a0e9ba79479682f73cc0433bd1c03a0",
+   "commit": "f5280ab571dcf9bfeafbbf7642528bd547fda11b",
    "script": "hf_code_audit.py",
-   "sha256": "676a37ab8a83d6cb66724905dc1f9b47970f073ed5ee57b0a26ffbae5526f0ac",
-   "synced_at": "2026-11-27T15:31:26Z"
+   "sha256": "071e57938cf2566a36cebd709ca66cb2f39d009d959442164b1c87c7279422b0",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "homebrew-audit": {
    "repo": "eltociear/homebrew-audit",
    "url": "https://github.com/eltociear/homebrew-audit",
-   "commit": "a010fde8739e53b367afd018cfb46749280c32f3",
+   "commit": "dbb8223fbc89ea2593c9427c1600a089ae1c6fc9",
    "script": "homebrew_audit.py",
-   "sha256": "f017b1a40b6378334c953e84313a625c918d64740d63795cd5592c5147bcad21",
-   "synced_at": "2026-11-27T15:31:27Z"
+   "sha256": "9d99a2c30caca996491d2ec6c3652a0ea2b3236702ce3eabd1538d84bad8e0d4",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "mcp-audit": {
    "repo": "eltociear/mcp-audit",
    "url": "https://github.com/eltociear/mcp-audit",
-   "commit": "bf1cd6624f806a320c2f5be582c8855fc6069f2e",
+   "commit": "e266109dd05caca2ac657ff17c2c3fd6d2d806b5",
    "script": "mcp_audit.py",
-   "sha256": "4e07d55c1331d6396c2e01b0a483dd6add3506641df24df1512ac402e5f12804",
-   "synced_at": "2026-11-27T15:31:28Z"
+   "sha256": "fc154f3cf249e98b5677ac5b8787244447b63bc34d0fa6981a75eece13bd6992",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "npm-audit": {
    "repo": "eltociear/npm-audit",
    "url": "https://github.com/eltociear/npm-audit",
-   "commit": "80f08775f2731f3826cc181781ad7c4d0f19e9a8",
+   "commit": "48b162181d147b0e5a1d7fe42037ed4e40ed5e3a",
    "script": "npm_audit.py",
-   "sha256": "943b1d73d9a98bd7fb8e645c20c717f4b64bdbf3a00fe02cdeee4db841e98a43",
-   "synced_at": "2026-11-27T15:37:33Z"
+   "sha256": "afb1582cc88ed29bdf76ac8288e020192f71176283e1861339b2f2852d066b0c",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "nuget-audit": {
    "repo": "eltociear/nuget-audit",
    "url": "https://github.com/eltociear/nuget-audit",
-   "commit": "403898705f850754b6c7c2a9b6478e12d31fa4da",
+   "commit": "71478165aa408a47cd806f00caa50e88cd0e0dd5",
    "script": "nuget_audit.py",
-   "sha256": "75589ad2bceed5f79cc1390f38b79bd3087f4ae5973a011e41ac9fd0adf97960",
-   "synced_at": "2026-11-27T15:31:36Z"
+   "sha256": "0bbab441512d041e9f5e456a0c53e8e8c0ee5b440ae35c4f337bf0a397974990",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "obsidian-audit": {
    "repo": "eltociear/obsidian-audit",
    "url": "https://github.com/eltociear/obsidian-audit",
-   "commit": "f2b411b1cbc9d52f6c8513f20e324437b0ea1b81",
+   "commit": "aae3b72e0e5607ccb9f09bae5504d1a6001324ff",
    "script": "obsidian_audit.py",
-   "sha256": "82a53cf5a11d7cbe5ba5aee55003c0f4b340b9ec2806238af133e71adad0cfed",
-   "synced_at": "2026-11-27T15:31:37Z"
+   "sha256": "6cb77d1913c40fe219351976a05abb7726186cd0b8fc2724737e78d023e07a84",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "packagist-audit": {
    "repo": "eltociear/packagist-audit",
    "url": "https://github.com/eltociear/packagist-audit",
-   "commit": "1ccd78b7cf7e25040979786c14945fed52a7f2be",
+   "commit": "88ef918099e40155bb28532a9956d00b3d6ed82b",
    "script": "packagist_audit.py",
-   "sha256": "f3558f838ed381b25b8653fd822a462bef3e797e1b7750c85a28b6a3f1010d73",
-   "synced_at": "2026-11-27T15:31:38Z"
+   "sha256": "3985f7f7b2cd15660e00e4fa1d6ac06fedab90cb3261ecd418d01bf550ffa85f",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "pypi-audit": {
    "repo": "eltociear/pypi-audit",
    "url": "https://github.com/eltociear/pypi-audit",
-   "commit": "71db9166b5f9f7b45805b99553f8921ec3abb5c0",
+   "commit": "db15d27e3e4bca0b3fe5c5decfe48ea0cd59dee1",
    "script": "pypi_audit.py",
-   "sha256": "2dc8a4774714960b67801ca72f9446c78938f3496cb16ff34e15944380e4b2da",
-   "synced_at": "2026-11-27T15:37:34Z"
+   "sha256": "f6f854b7d2a1ea550f1cd0929fde4d9697507ee52a35a4ee13e9ad4873948d3e",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "repo-trust-audit": {
    "repo": "eltociear/repo-trust-audit",
    "url": "https://github.com/eltociear/repo-trust-audit",
-   "commit": "693e6de22ed4603655255464ec8eb57b0d9edb9a",
+   "commit": "54b583a28f21e80b6c6cc4ecf0a72c96b5004430",
    "script": "repo_trust_audit.py",
-   "sha256": "0ddada9469f8f40bece63ec89306f0241617a565925bbcdf2df2d6e03a1ad76e",
-   "synced_at": "2026-11-27T15:31:40Z"
+   "sha256": "27134d00d1012968ae50690d4d1efe93fdb462fd6b902058e5b9b757d0149f50",
+   "synced_at": "2026-12-25T13:26:21Z"
   },
   "rubygems-audit": {
    "repo": "eltociear/rubygems-audit",
    "url": "https://github.com/eltociear/rubygems-audit",
-   "commit": "3c26250ffa56c703e66f8b4b1c03d50184406777",
+   "commit": "83cd004373705bad7d841dfb2df17ba5e87df7cb",
    "script": "rubygems_audit.py",
-   "sha256": "321bab79a304454e2f6d3935047e593993618e14019f0c1b8a09d39cb0b8d1df",
-   "synced_at": "2026-11-27T15:31:41Z"
+   "sha256": "17bea2dbfd54dbdeda97b3a1b77a59315ef6dcee617c38c7b1d1ad33f1c9309a",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "terraform-audit": {
    "repo": "eltociear/terraform-audit",
    "url": "https://github.com/eltociear/terraform-audit",
-   "commit": "75302cc8292e3f3e5e3392f853b24a4473caefe6",
+   "commit": "430f81b919e6395cf4b741112954d967f7849c36",
    "script": "terraform_audit.py",
-   "sha256": "2740bf728aad5272cfeef2be324a5c92e60e1fab13e93226d8b5dca0cb011fe4",
-   "synced_at": "2026-11-27T15:31:42Z"
+   "sha256": "6154b09b89c833ee7d76f3dbf88054c6e896bc9511685663b93081289c804c91",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "userscript-audit": {
    "repo": "eltociear/userscript-audit",
    "url": "https://github.com/eltociear/userscript-audit",
-   "commit": "c9948725947b6a5b9d59c006241367b4c63f6d00",
+   "commit": "ffd6cf45762dfc5af24168875675315e4ddc6b75",
    "script": "userscript_audit.py",
-   "sha256": "be32ab3ac40da1837d06085d17780439f7b6ae23f7f47a990f8a2051f78ed60f",
-   "synced_at": "2026-11-27T15:31:43Z"
+   "sha256": "b78331fb24b37676d2fec23e2039bbe4036761bdb4efa1bcaff4b709013b92e4",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "vimplugin-audit": {
    "repo": "eltociear/vimplugin-audit",
    "url": "https://github.com/eltociear/vimplugin-audit",
-   "commit": "1c67aea8b60c1c03b41729156407a4b12d793bce",
+   "commit": "c9ffd5b6af84f36398e601c8f3343b0bb91ab722",
    "script": "vimplugin_audit.py",
-   "sha256": "074e78865a94e88d9286525c50e9b43361f20186553b1651529bd3d12cc46605",
-   "synced_at": "2026-11-27T15:31:44Z"
+   "sha256": "08b1a8a8fe590ba28f2c512476f97947c6abb160762f326fd822f4617aea2394",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "vsix-audit": {
    "repo": "eltociear/vsix-audit",
    "url": "https://github.com/eltociear/vsix-audit",
-   "commit": "7b82c369dc7a43a060a614c75248d68ece60a4f9",
+   "commit": "6b5df487f40a706cc15d569f78feac40f2ea4e0b",
    "script": "vsix_audit.py",
-   "sha256": "3300340e600c10c9e1125f184a68797e28a3769dd7477405988263055c3aaf83",
-   "synced_at": "2026-11-27T16:01:05Z"
+   "sha256": "b9df863865aee343bf20fb8afb998117a867a349ed0860a10b55ce3c03346b30",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "winpkg-audit": {
    "repo": "eltociear/winpkg-audit",
    "url": "https://github.com/eltociear/winpkg-audit",
-   "commit": "57ecb013ff09c3fd16eba8b9a35afd8a8267c59a",
+   "commit": "f018b8844c9efccc8a6162af2edfd6cc250956f6",
    "script": "winpkg_audit.py",
-   "sha256": "5a282f5e8a9d3744ab9af3f90a233d26ed01b66b3bbde3eabdab1975d1a04bfb",
-   "synced_at": "2026-11-27T15:31:46Z"
+   "sha256": "63b7f268330dbad3a6816d085d48c2d666fe81c43fd5317b2f73dab3ec8c1989",
+   "synced_at": "2026-12-25T13:26:22Z"
   },
   "wordpress-audit": {
    "repo": "eltociear/wordpress-audit",
    "url": "https://github.com/eltociear/wordpress-audit",
-   "commit": "af988ddbae8d1856164fcfe781fdd8cfa9522fe3",
+   "commit": "3c58fbeffbb5be7d8bea53975e9d1ea0fedf7b7f",
    "script": "wordpress_audit.py",
-   "sha256": "3bbd152b2c6ca05235efaeafc29d6829829b9ae2f2044353c4bc68d9afcbcaa6",
-   "synced_at": "2026-11-27T15:31:47Z"
+   "sha256": "04fe84e1574918ecbb15ce08f4fe46a4abec9fc0bcf31641e06aee650807ce9e",
+   "synced_at": "2026-12-25T13:26:22Z"
   }
  },
- "synced_at": "2026-11-27T16:01:05Z"
+ "synced_at": "2026-12-25T13:26:22Z"
 }

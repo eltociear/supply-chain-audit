@@ -53,7 +53,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 SCAN_EXT = (".js", ".cjs", ".mjs", ".jsx", ".html", ".htm")
 BINARY_EXT = (".wasm", ".exe", ".dll", ".so", ".dylib", ".node")
@@ -869,11 +869,13 @@ def family_result(r):
 
 
 def family_exit(results, fail_on="high"):
-    """0 = below the threshold, 2 = a target reached it. Default threshold HIGH (the historic behaviour)."""
+    """0 = below the threshold, 2 = a target reached it, 1 = one could not be scanned. Default threshold HIGH (the historic behaviour)."""
     if fail_on == "never":
         return 0
     worst = max([_FAM_RANK[family_result(r)["risk_level"]] for r in results] or [0])
-    return 2 if worst >= _FAM_RANK[fail_on.upper()] else 0
+    if worst >= _FAM_RANK[fail_on.upper()]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 def family_json(results, fail_on="high"):
@@ -1005,6 +1007,10 @@ class ArchiveBudget:
         return True
 
 
+def _missing(hint):
+    raise OSError("not a file or directory (%s)" % hint)
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
@@ -1047,8 +1053,7 @@ def main(argv=None):
             elif os.path.isfile(a):
                 targets.append((a, (lambda p=a: scan(_read_blob(p, MAX_FILE).decode("utf-8", "replace"), p))))
             else:
-                print("not a file or directory: %s (use --chrome <id> / --firefox <slug> for store IDs)" % a,
-                      file=sys.stderr)
+                targets.append((a, lambda: _missing("use --chrome <id> / --firefox <slug> for store IDs")))
     results, worst = [], "SAFE"
     for label, thunk in targets:
         try:

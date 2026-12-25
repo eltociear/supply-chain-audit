@@ -61,7 +61,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 EXT_API = os.environ.get("BLENDER_AUDIT_EXT_API", "https://extensions.blender.org/api/v1/extensions/")
 MAX_FILE = 2000000          # per .py / text file
@@ -1795,11 +1795,13 @@ def family_result(r):
 
 
 def family_exit(results, fail_on="high"):
-    """0 = below the threshold, 2 = a target reached it. Default threshold HIGH (the historic behaviour)."""
+    """0 = below the threshold, 2 = a target reached it, 1 = one could not be scanned. Default threshold HIGH (the historic behaviour)."""
     if fail_on == "never":
         return 0
     worst = max([_FAM_RANK[family_result(r)["risk_level"]] for r in results] or [0])
-    return 2 if worst >= _FAM_RANK[fail_on.upper()] else 0
+    if worst >= _FAM_RANK[fail_on.upper()]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 def family_json(results, fail_on="high"):
@@ -1992,9 +1994,6 @@ def main(argv=None):
         for r in results:
             _print(r, verbose)
     code = family_emit(results, fam)
-    # blender-audit has always exited 1 when a target could not be scanned and nothing failed
-    if code == 0 and fam["fail_on"] != "never" and any(r.get("error") for r in results):
-        return 1
     return code
 
 

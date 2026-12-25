@@ -1,0 +1,264 @@
+{
+  "name": "supply-chain-audit",
+  "description": "Check third-party code for malware before it runs on your machine.",
+  "owner": {
+    "name": "Ikko Eltociear Ashimine"
+  },
+  "plugins": [
+    {
+      "name": "supply-chain-audit",
+      "source": "./skills/supply-chain-audit",
+      "description": "All 24 scanners in one skill: check third-party packages, extensions, actions and repositories for malware before you install or run them.",
+      "category": "security"
+    },
+    {
+      "name": "skill-audit",
+      "source": {
+        "source": "github",
+        "repo": "eltociear/skill-audit-mcp"
+      },
+      "description": "Check agent skills, plugins and MCP servers for malicious behavior before you install them.",
+      "category": "security"
+    },
+    {
+      "name": "aur-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/aur-audit.git",
+        "path": "skills/aur-audit"
+      },
+      "description": "Scans Arch User Repository packages for malicious build and install steps before makepkg or an AUR helper runs them: PKGBUILD code, .install scriptlets, pacman hooks.",
+      "category": "security"
+    },
+    {
+      "name": "blender-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/blender-audit.git",
+        "path": "skills/blender-audit"
+      },
+      "description": "Scans Blender add-ons, extensions and .blend files for malicious Python before they are enabled or opened.",
+      "category": "security"
+    },
+    {
+      "name": "browserext-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/browserext-audit.git",
+        "path": "skills/browserext-audit"
+      },
+      "description": "Scans Chrome, Edge, Brave, Arc and Firefox extensions for malicious code before they are installed: cookie and session theft, keylogging, remote code, clipboard and affiliate hijacking.",
+      "category": "security"
+    },
+    {
+      "name": "comfyui-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/comfyui-audit.git",
+        "path": "skills/comfyui-audit"
+      },
+      "description": "Scans ComfyUI custom nodes for malicious code before they are installed: credential stealers, download-and-execute, shadow wheels, code that runs at startup.",
+      "category": "security"
+    },
+    {
+      "name": "crate-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/crate-audit.git",
+        "path": "skills/crate-audit"
+      },
+      "description": "Scans Rust crates for malicious build-time code (build.rs and proc-macros) before cargo build runs it.",
+      "category": "security"
+    },
+    {
+      "name": "gha-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/gha-audit.git",
+        "path": "skills/gha-audit"
+      },
+      "description": "Scans the code inside third-party GitHub Actions for malicious behavior: secret harvesting from runner memory, token theft, hidden payloads in dist bundles and post steps.",
+      "category": "security"
+    },
+    {
+      "name": "gomod-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/gomod-audit.git",
+        "path": "skills/gomod-audit"
+      },
+      "description": "Scans Go modules for malicious import-time code (init functions, go:generate, cgo) before they are imported: obfuscated loaders, wipers, remote shells, key theft.",
+      "category": "security"
+    },
+    {
+      "name": "hacs-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/hacs-audit.git",
+        "path": "skills/hacs-audit"
+      },
+      "description": "Scans Home Assistant custom integrations and HACS dashboard cards for malicious code before they are installed: theft of secrets.yaml and .storage, token minting, download-and-execute.",
+      "category": "security"
+    },
+    {
+      "name": "hf-code-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/hf-code-audit.git",
+        "path": "skills/hf-code-audit"
+      },
+      "description": "Scans the Python that Hugging Face runs under trust_remote_code=True before a model is loaded: import-time code, credential theft, code pulled from other repositories through auto_map.",
+      "category": "security"
+    },
+    {
+      "name": "homebrew-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/homebrew-audit.git",
+        "path": "skills/homebrew-audit"
+      },
+      "description": "Scans Homebrew formulae, casks and third-party taps for risky or malicious install steps before brew runs them: pipe-to-shell, quarantine stripping, Gatekeeper changes, credential theft, launchd persistence.",
+      "category": "security"
+    },
+    {
+      "name": "mcp-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/mcp-audit.git",
+        "path": "skills/mcp-audit"
+      },
+      "description": "Scans MCP server source and tool descriptions for malicious patterns before an agent connects to it: prompt injection in descriptions, credential theft, download-and-execute.",
+      "category": "security"
+    },
+    {
+      "name": "npm-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/npm-audit.git",
+        "path": "skills/npm-audit"
+      },
+      "description": "Scans npm packages for malicious code before npm install runs it: install scripts, credential theft, obfuscated loaders, worms.",
+      "category": "security"
+    },
+    {
+      "name": "nuget-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/nuget-audit.git",
+        "path": "skills/nuget-audit"
+      },
+      "description": "Scans NuGet packages for malicious build-time code before dotnet build runs it: MSBuild props and targets, inline tasks, Exec commands, install.ps1 and init.ps1.",
+      "category": "security"
+    },
+    {
+      "name": "obsidian-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/obsidian-audit.git",
+        "path": "skills/obsidian-audit"
+      },
+      "description": "Scans Obsidian community plugins for malicious code before they are enabled: remote code loading, vault and credential theft, obfuscation, undisclosed telemetry.",
+      "category": "security"
+    },
+    {
+      "name": "packagist-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/packagist-audit.git",
+        "path": "skills/packagist-audit"
+      },
+      "description": "Scans PHP Composer and Packagist packages for malicious code before composer install runs it: plugins, autoload files, service providers, webshells.",
+      "category": "security"
+    },
+    {
+      "name": "pypi-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/pypi-audit.git",
+        "path": "skills/pypi-audit"
+      },
+      "description": "Scans PyPI packages for malicious code before pip install runs it: setup.py, build backends, .pth startup hooks and import-time code.",
+      "category": "security"
+    },
+    {
+      "name": "repo-trust-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/repo-trust-audit.git",
+        "path": "skills/repo-trust-audit"
+      },
+      "description": "Finds what a repository runs, or tells an AI agent to do, as soon as it is opened: Claude Code hooks, MCP configs, VS Code folder-open tasks, devcontainer commands, .envrc, and injected instructions in AGENTS.md or CLAUDE.md.",
+      "category": "security"
+    },
+    {
+      "name": "rubygems-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/rubygems-audit.git",
+        "path": "skills/rubygems-audit"
+      },
+      "description": "Scans Ruby gems for malicious install-time and load-time code (extconf.rb, rubygems_plugin.rb, gemspec, require-time eval) before gem install runs it.",
+      "category": "security"
+    },
+    {
+      "name": "terraform-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/terraform-audit.git",
+        "path": "skills/terraform-audit"
+      },
+      "description": "Scans Terraform and OpenTofu modules for malicious code that runs at plan or apply: external and http data sources, local-exec provisioners, credential theft.",
+      "category": "security"
+    },
+    {
+      "name": "userscript-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/userscript-audit.git",
+        "path": "skills/userscript-audit"
+      },
+      "description": "Scans Tampermonkey, Violentmonkey and Greasemonkey userscripts for malicious code before they are installed: cookie and token theft, remote code, clipboard hijacking, miners, risky @require lines.",
+      "category": "security"
+    },
+    {
+      "name": "vimplugin-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/vimplugin-audit.git",
+        "path": "skills/vimplugin-audit"
+      },
+      "description": "Scans Vim and Neovim plugins for malicious code before they are installed: startup code, install hooks, encoded Lua loaders, modeline exploits, API key theft.",
+      "category": "security"
+    },
+    {
+      "name": "vsix-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/vsix-audit.git",
+        "path": "skills/vsix-audit"
+      },
+      "description": "Scans VS Code, Cursor, Windsurf and Open VSX extensions for malicious code before they are installed: invisible-Unicode loaders, token and SSH key theft, remote shells.",
+      "category": "security"
+    },
+    {
+      "name": "winpkg-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/winpkg-audit.git",
+        "path": "skills/winpkg-audit"
+      },
+      "description": "Scans Scoop, winget and Chocolatey packages for risky or malicious install steps before they run: iex(irm) in install hooks, Defender exclusions, mark-of-the-web stripping, downloads without a hash.",
+      "category": "security"
+    },
+    {
+      "name": "wordpress-audit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/eltociear/wordpress-audit.git",
+        "path": "skills/wordpress-audit"
+      },
+      "description": "Scans WordPress plugins for backdoors before they are installed: hidden administrators, eval of decoded or remote code, webshells, credential theft, SEO spam.",
+      "category": "security"
+    }
+  ]
+}

@@ -3,11 +3,16 @@
 All notable changes to supply-chain-audit (`sca`). Versions follow `sca.__version__`; the
 vendored scanners are pinned separately in [`scanners/VERSIONS.json`](scanners/VERSIONS.json).
 
-## [0.2.0] - 2026-11-28
+## [0.2.0] - 2026-12-25
 
-Not yet released to PyPI or tagged; see [RELEASING.md](RELEASING.md).
+Not on PyPI yet; install from the tag (see README).
 
 ### Added
+- **Agent skill and Claude Code plugin** (`skills/supply-chain-audit/`, scanners bundled) and a
+  plugin marketplace that also lists every scanner separately and `skill-audit`.
+- `scripts/gen_skills.py` writes the per-scanner skills; `scripts/sync_skill.py` keeps the bundled
+  copy current.
+- `.github/workflows/publish.yml`: PyPI upload through trusted publishing, started by hand.
 - **PyPI packaging** as `supply-chain-audit` with the console script `sca`
   (`pipx install supply-chain-audit` / `uvx --from supply-chain-audit sca` after release).
   Pure Python, zero dependencies, Python >= 3.9. The vendored scanners ship as package data
@@ -43,6 +48,8 @@ Not yet released to PyPI or tagged; see [RELEASING.md](RELEASING.md).
 - vsix-audit's family-table row now reports its fresh held-out set 3 with the frozen v0.2.0
   engine: 10/893 HIGH+, 7 (0.8%) false positives (was 17/595 with v0.1.0). Pooled over 21
   scanners: 41 alerts / 23 misfires on 16,809 never-seen packages.
+- Re-vendored all 24 scanners again: on their own they now exit 1, not 0, when a target could not be
+  fetched or parsed. `sca` already did this.
 - `sync.py --help` prints usage instead of syncing.
 
 ## [0.1.0] - 2026-11-27

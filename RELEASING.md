@@ -1,12 +1,12 @@
 # Releasing
 
-Nothing here is automated: no workflow publishes to PyPI, creates tags or touches the
-Marketplace. A maintainer does each step by hand.
+Nothing runs by itself: every step below, including the PyPI workflow, is started by a maintainer.
 
 ## 1. Prepare
 
 ```sh
 git pull
+python3 scripts/sync_skill.py --check      # bundled skill current? if not: python3 scripts/sync_skill.py
 python3 scripts/sync.py --check            # vendored scanners current? if not: python3 scripts/sync.py
 python3 scripts/gen_stats.py --check       # numbers current? if not: python3 scripts/gen_stats.py
 python3 -m unittest discover -s tests      # full offline suite
@@ -31,7 +31,18 @@ python3 -m venv /tmp/sca-rel && /tmp/sca-rel/bin/pip install dist/*.whl
 python3 scripts/smoke_installed.py --sca /tmp/sca-rel/bin/sca --python /tmp/sca-rel/bin/python
 ```
 
-## 3. Upload to PyPI (your own token)
+## 3. Upload to PyPI
+
+Preferred, no token: once, on <https://pypi.org/manage/account/publishing/>, add a pending GitHub
+publisher with project `supply-chain-audit`, owner `eltociear`, repository `supply-chain-audit`,
+workflow `publish.yml`, environment `pypi`. Then, after step 4 (the tag must exist):
+
+```sh
+gh workflow run publish.yml --ref vX.Y.Z
+```
+
+Or with your own token:
+
 
 The project name is `supply-chain-audit` (free on pypi.org as of 2026-11-28). The first upload
 creates the project under the account that owns the token. Use an API token scoped to this

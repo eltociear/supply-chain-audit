@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "aur_audit", "aur-audit"
 MAL = [os.path.join(HERE, "canaries", "pipe-to-shell")]        # CRITICAL download_execute
 BENIGN = [os.path.join(HERE, "benign", sorted(os.listdir(os.path.join(HERE, "benign")))[0])]

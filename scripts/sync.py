@@ -27,7 +27,7 @@ import sca  # noqa: E402  (zero-dep, only for the adapter table)
 
 OWNER = "eltociear"
 VERSIONS = os.path.join(sca.SCANNER_DIR, "VERSIONS.json")
-SKIP_IN_TESTS = {"__pycache__", ".pytest_cache"}
+SKIP_IN_TESTS = {"__pycache__", ".pytest_cache", "test_skill.py"}  # test_skill needs skills/, not vendored
 
 
 def _git(args, cwd=None, timeout=300):

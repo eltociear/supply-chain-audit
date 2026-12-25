@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "repo_trust_audit", "repo-trust-audit"
 MAL = [os.path.join(HERE, "fixtures", "mal-cursor-hooks")]     # CRITICAL reverse_shell
 BENIGN = [os.path.join(HERE, "fixtures", "ben-claude")]

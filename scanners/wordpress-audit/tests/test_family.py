@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "wordpress_audit", "wordpress-audit"
 MAL = [os.path.join(HERE, "fixtures", "mal-webshell")]         # CRITICAL webshell
 BENIGN = [os.path.join(HERE, "fixtures", "ok-assets")]

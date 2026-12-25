@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "blender_audit", "blender-audit"
 MAL = [os.path.join(HERE, "fixtures", "mal-cmd-var-curl")]     # CRITICAL download_execute
 BENIGN = [os.path.join(HERE, "fixtures", sorted(n for n in os.listdir(os.path.join(HERE, "fixtures")) if n.startswith("ok-"))[0])]

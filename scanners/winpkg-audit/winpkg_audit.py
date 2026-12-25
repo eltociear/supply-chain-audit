@@ -42,8 +42,9 @@ import time
 import urllib.parse
 import urllib.request
 import zipfile
+import zlib
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 MAX_READ = 4000000   # bytes read per manifest / script
 UA = {"User-Agent": "winpkg-audit/%s (github.com/eltociear/winpkg-audit)" % __version__}
 
@@ -803,7 +804,8 @@ def _fetch(url, binary=False, tries=3):
     return b"" if binary else ""
 
 
-def _nupkg_files(blob):
+def _nupkg_payload(blob):
+    """("choco-pkg", files), or ("unreadable", reason, files read so far) for a damaged package."""
     out, budget = [], ArchiveBudget()
     try:
         with zipfile.ZipFile(io.BytesIO(blob)) as z:
@@ -812,9 +814,10 @@ def _nupkg_files(blob):
                 if (n and not zi.is_dir() and n.lower().endswith((".ps1", ".psm1")) and zi.file_size < 4_000_000
                         and budget.take(zi.file_size)):
                     out.append((n, z.read(zi).decode("utf-8-sig", "replace")))
-    except (zipfile.BadZipFile, zipfile.LargeZipFile, NotImplementedError, EOFError, ValueError, OSError):
-        pass
-    return out
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, NotImplementedError, EOFError, ValueError, OSError,
+            RuntimeError, zlib.error) as e:
+        return ("unreadable", "cannot read package: %s" % (str(e)[:160] or type(e).__name__), out)
+    return ("choco-pkg", out)
 
 
 def from_choco(spec):
@@ -834,7 +837,7 @@ def from_choco(spec):
                 ver = m.group(1) if m else "latest"
         except zipfile.BadZipFile:
             ver = "latest"
-    return [("choco:%s@%s" % (pid, ver), ("choco-pkg", _nupkg_files(blob)))]
+    return [("choco:%s@%s" % (pid, ver), _nupkg_payload(blob))]
 
 
 def from_scoop_bucket(repo):
@@ -914,7 +917,7 @@ def from_path(p):
     if not os.path.isdir(p) and not os.path.isfile(p):
         raise ValueError("not a regular file: %s" % p)
     if p.lower().endswith(".nupkg"):
-        return [(p, ("choco-pkg", _nupkg_files(_read_blob(p))))]
+        return [(p, _nupkg_payload(_read_blob(p)))]
     if not os.path.isdir(p):
         return [(p, _read(p))]
     out = []
@@ -929,7 +932,7 @@ def from_path(p):
             full = os.path.join(root, f)
             low = f.lower()
             if low.endswith(".nupkg"):
-                out.append((full, ("choco-pkg", _nupkg_files(_read_blob(full)))))
+                out.append((full, _nupkg_payload(_read_blob(full))))
             elif low.endswith(".json") and low not in ("package.json", "renovate.json", "tsconfig.json") and not low.startswith("."):
                 out.append((full, _read(full)))
             elif low.endswith((".yaml", ".yml")) and (".installer." in low or not (".locale." in low)):
@@ -1031,11 +1034,13 @@ def family_result(r):
 
 
 def family_exit(results, fail_on="high"):
-    """0 = below the threshold, 2 = a target reached it. Default threshold HIGH (the historic behaviour)."""
+    """0 = below the threshold, 2 = a target reached it, 1 = one could not be scanned. Default threshold HIGH (the historic behaviour)."""
     if fail_on == "never":
         return 0
     worst = max([_FAM_RANK[family_result(r)["risk_level"]] for r in results] or [0])
-    return 2 if worst >= _FAM_RANK[fail_on.upper()] else 0
+    if worst >= _FAM_RANK[fail_on.upper()]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 def family_json(results, fail_on="high"):
@@ -1179,7 +1184,7 @@ def main(argv=None):
     quiet = fam["json"] or fam["sarif"]
     flags = {a for a in args if a in ("--all", "--verbose")}
     args = [a for a in args if a not in flags]
-    targets, i, local = [], 0, False
+    targets, i, local, missing = [], 0, False, False
     while i < len(args):
         a, nxt = args[i], (args[i + 1] if i + 1 < len(args) else "")
         if a == "--scoop-bucket":
@@ -1202,6 +1207,7 @@ def main(argv=None):
         else:
             print("winpkg-audit: %r is not a file/dir; use --scoop, --scoop-bucket, --winget or --choco" % a,
                   file=sys.stderr)
+            missing = True
             i += 1
     if not targets:
         print("winpkg-audit: nothing to scan", file=sys.stderr)
@@ -1211,13 +1217,23 @@ def main(argv=None):
     results, worst = [], "SAFE"
     tally = dict.fromkeys(("CRITICAL", "HIGH", "MEDIUM", "LOW", "SAFE"), 0)
     for label, payload in targets:
+        error = None
+        if isinstance(payload, tuple) and payload[0] == "unreadable":
+            error, payload = payload[1], ("choco-pkg", payload[2])
         r = scan_target(label, payload if not isinstance(payload, str) else payload[:800000])
-        tally[r["risk_level"]] += 1
+        if error:
+            r = dict(r, error=error)
+        level = "ERROR" if error and r["risk_level"] == "SAFE" else r["risk_level"]
+        tally[level] = tally.get(level, 0) + 1
         if SEVERITY_RANK[r["risk_level"]] > SEVERITY_RANK[worst]:
             worst = r["risk_level"]
         results.append(dict(target=label, **r))
         if quiet:
             continue
+        if error:
+            print("\u26AA %s  [ERROR] %s" % (label, error))
+            if r["risk_level"] == "SAFE":
+                continue
         if r["risk_level"] == "SAFE" and "--all" not in flags and len(targets) > 1:
             continue
         print("%s %s  [%s]  score=%d  (%d findings, %d info)" % (
@@ -1230,7 +1246,8 @@ def main(argv=None):
                 print("    INFO     %s (%s, %s)" % (f["name"], f["line"], f["context_block"]))
     if not quiet:
         print("\nscanned %d: %s" % (len(targets), ", ".join("%d %s" % (v, k) for k, v in tally.items() if v)))
-    return family_emit(results, fam)
+    code = family_emit(results, fam)
+    return 1 if missing and code == 0 and fam["fail_on"] != "never" else code
 
 
 if __name__ == "__main__":

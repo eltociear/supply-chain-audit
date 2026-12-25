@@ -55,7 +55,7 @@ try:  # Python 3.11+
 except ImportError:  # 3.9 / 3.10
     import sre_parse as _sre_parse
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 CODELOAD = os.environ.get("GHA_AUDIT_CODELOAD", "https://codeload.github.com").rstrip("/")
 MAX_FILE = 25000000      # bytes; ncc bundles are routinely 2-10 MB
@@ -1630,7 +1630,9 @@ def main(argv=None):
                 worst = r["risk_level"]
     if as_json:
         print(json.dumps(results if len(results) != 1 else results[0], indent=1))
-    return 2 if SEV_ORDER[worst] >= SEV_ORDER["HIGH"] else 0
+    if SEV_ORDER[worst] >= SEV_ORDER["HIGH"]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 if __name__ == "__main__":

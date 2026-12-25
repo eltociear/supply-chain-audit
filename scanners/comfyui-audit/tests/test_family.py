@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "comfyui_audit", "comfyui-audit"
 MAL = [os.path.join(HERE, "fixtures", sorted(n for n in os.listdir(os.path.join(HERE, "fixtures")) if n.startswith("mal-env-exfil"))[0])]
 BENIGN = [os.path.join(HERE, "fixtures", sorted(n for n in os.listdir(os.path.join(HERE, "fixtures")) if n.startswith("ok-"))[0])]

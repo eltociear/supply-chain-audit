@@ -1,3 +1,3 @@
-Vendored from https://github.com/eltociear/vsix-audit at commit 7b82c369dc7a43a060a614c75248d68ece60a4f9 by scripts/sync.py.
+Vendored from https://github.com/eltociear/vsix-audit at commit 6b5df487f40a706cc15d569f78feac40f2ea4e0b by scripts/sync.py.
 Do not edit here: change the upstream repo, then re-run `python3 scripts/sync.py vsix`.
 License: see LICENSE (MIT, Copyright the upstream authors).

@@ -48,7 +48,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 SCAN_EXT = (".js", ".cjs", ".mjs", ".jsx", ".ts", ".cts", ".mts", ".sh", ".ps1", ".bat", ".cmd",
             ".py", ".html", ".htm")
@@ -929,6 +929,10 @@ def _print(r, verbose):
             print("    info     %s  %s:%s  %s" % (f["name"], f["file"], f["line"], f["context"][:80]))
 
 
+def _missing(hint):
+    raise OSError("not a file or directory (%s)" % hint)
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
@@ -963,8 +967,7 @@ def main(argv=None):
             elif os.path.isfile(a):
                 targets.append((a, (lambda p=a: scan(open(p, encoding="utf-8", errors="replace").read(), p))))
             else:
-                print("not a file or directory: %s (use --openvsx / --marketplace for registry IDs)" % a,
-                      file=sys.stderr)
+                targets.append((a, lambda: _missing("use --openvsx / --marketplace for registry IDs")))
     results, worst = [], "SAFE"
     for label, thunk in targets:
         try:
@@ -982,7 +985,9 @@ def main(argv=None):
             worst = r["risk_level"]
     if as_json:
         print(json.dumps(results if len(results) != 1 else results[0], indent=1))
-    return 2 if SEV_ORDER[worst] >= SEV_ORDER["HIGH"] else 0
+    if SEV_ORDER[worst] >= SEV_ORDER["HIGH"]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 if __name__ == "__main__":

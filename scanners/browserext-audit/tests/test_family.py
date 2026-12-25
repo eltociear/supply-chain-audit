@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "browserext_audit", "browserext-audit"
 MAL = [os.path.join(HERE, "fixtures", "mal-cookie-exfil")]     # CRITICAL cookie_exfil
 BENIGN = [os.path.join(HERE, "fixtures", "ok-url-cleaner")]

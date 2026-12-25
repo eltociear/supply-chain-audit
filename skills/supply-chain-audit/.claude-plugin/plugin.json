@@ -1,0 +1,10 @@
+{
+  "name": "supply-chain-audit",
+  "version": "0.2.0",
+  "description": "Check npm, PyPI, VS Code, GitHub Actions and 20 more kinds of third-party code for malware before you install or run it. Local, no account.",
+  "author": { "name": "Ikko Eltociear Ashimine", "url": "https://github.com/eltociear" },
+  "homepage": "https://github.com/eltociear/supply-chain-audit",
+  "repository": "https://github.com/eltociear/supply-chain-audit",
+  "license": "MIT",
+  "keywords": ["security", "supply-chain", "malware", "npm", "pypi"]
+}

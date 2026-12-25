@@ -51,7 +51,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 REPO = os.environ.get("PACKAGIST_AUDIT_REPO", "https://repo.packagist.org").rstrip("/")
 SCAN_EXT = (".php", ".phtml", ".inc", ".module", ".php5", ".php7", ".phps")
@@ -1302,7 +1302,9 @@ def main(argv=None):
             worst = r["risk_level"]
     if as_json:
         print(json.dumps(results if len(results) != 1 else results[0], indent=1))
-    return 2 if SEV_ORDER[worst] >= SEV_ORDER["HIGH"] else 0
+    if SEV_ORDER[worst] >= SEV_ORDER["HIGH"]:
+        return 2
+    return 1 if any(r.get("error") for r in results) else 0  # not scanned is not a pass
 
 
 if __name__ == "__main__":
