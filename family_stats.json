@@ -23,8 +23,8 @@
    ],
    "findings_date": "2026-11-25 (AUR metadata dump)",
    "source_notes": "FINDINGS.md ## Method + ## Headline. Held-out HIGH = 3 (blind) -> 2 after fix; only 1 of the 3 is labelled a real false positive (printf message); the other 2 are benign-intent real pattern matches. fp_rate computed (1/1000). Also a 300-pkg campaign sample, not counted in cal/held-out.",
-   "docs_commit": "0e07b82ad06c8ac066d7c1029d204153a1474194",
-   "docs_url": "https://github.com/eltociear/aur-audit/blob/0e07b82ad06c8ac066d7c1029d204153a1474194/FINDINGS.md"
+   "docs_commit": "c40daa25e68c5c7d394924994bd2986d70eefd7e",
+   "docs_url": "https://github.com/eltociear/aur-audit/blob/c40daa25e68c5c7d394924994bd2986d70eefd7e/FINDINGS.md"
   },
   {
    "repo": "blender-audit",
@@ -47,8 +47,8 @@
    ],
    "findings_date": "2026-11-26 (platform snapshot)",
    "source_notes": "FINDINGS.md ## Method (split 1,130/613) + ## Headline. Held-out HIGH was a false positive (debugger add-on Popen shell=True loop); post-fix 0/613 is not blind.",
-   "docs_commit": "1e685188d8fda74f6b6ce5fa78ad5c57419ecae9",
-   "docs_url": "https://github.com/eltociear/blender-audit/blob/1e685188d8fda74f6b6ce5fa78ad5c57419ecae9/FINDINGS.md"
+   "docs_commit": "470b6f1c2a349cae5bb3e68ef5867431058b1f86",
+   "docs_url": "https://github.com/eltociear/blender-audit/blob/470b6f1c2a349cae5bb3e68ef5867431058b1f86/FINDINGS.md"
   },
   {
    "repo": "browserext-audit",
@@ -72,8 +72,8 @@
    ],
    "findings_date": "2026-11-25/26",
    "source_notes": "FINDINGS.md ## Method + ## Headline. No context-blind baseline reported (only '23 with first-draft rules' on cal). The 1 held-out HIGH is stated as accurate, not an FP (undisclosed telemetry to a webhook), so fp_count=0. 14% figure from ## Takeaways.",
-   "docs_commit": "99178663b5f1ca8f39e2d7ceb3607f41aae079b9",
-   "docs_url": "https://github.com/eltociear/browserext-audit/blob/99178663b5f1ca8f39e2d7ceb3607f41aae079b9/FINDINGS.md"
+   "docs_commit": "1c4a84cb4dbacd657ddd9d92e27b4f995d33493e",
+   "docs_url": "https://github.com/eltociear/browserext-audit/blob/1c4a84cb4dbacd657ddd9d92e27b4f995d33493e/FINDINGS.md"
   },
   {
    "repo": "comfyui-audit",
@@ -96,8 +96,8 @@
    ],
    "findings_date": "2026-11-25/26",
    "source_notes": "FINDINGS.md ## Method + ## Headline / ### How it got there. Sets were 1,000 and 500 selected; 999 and 497 downloaded/scanned (used here). Held-out naive rate string not given as % in doc (2/497).",
-   "docs_commit": "1eec2ff57321ede5bf48a4b5bb5e15b70917d600",
-   "docs_url": "https://github.com/eltociear/comfyui-audit/blob/1eec2ff57321ede5bf48a4b5bb5e15b70917d600/FINDINGS.md"
+   "docs_commit": "b51d3e89f01a5646ee0e0ad3a269c82bf46f4871",
+   "docs_url": "https://github.com/eltociear/comfyui-audit/blob/b51d3e89f01a5646ee0e0ad3a269c82bf46f4871/FINDINGS.md"
   },
   {
    "repo": "crate-audit",
@@ -115,7 +115,7 @@
     "dataset": "removed crates.io malware recovered from a non-deleting mirror (RustSec / OSV MAL- list, 2021-2026)",
     "unit": "payload files",
     "engines": "b1b321c → rules frozen in b1de03c",
-    "report_url": "https://github.com/eltociear/crate-audit/blob/2a1da5c706384694d357b928d99bf160a12b3882/RECALL.md",
+    "report_url": "https://github.com/eltociear/crate-audit/blob/cc462d57fa15ffa89bff2c8e1cc4466d37757df3/RECALL.md",
     "samples": 122,
     "distinct": 86,
     "splits": [
@@ -189,8 +189,8 @@
    ],
    "findings_date": "2026-11-25",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much of the top of crates.io runs code at build time. Held-out first pass 1 hit = reverse-shell-rule bug (FP); final 0 is not blind. Note: held-out was scanned 'with the engine as it stood after calibration' (no frozen commit quoted). Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "2a1da5c706384694d357b928d99bf160a12b3882",
-   "docs_url": "https://github.com/eltociear/crate-audit/blob/2a1da5c706384694d357b928d99bf160a12b3882/FINDINGS.md"
+   "docs_commit": "cc462d57fa15ffa89bff2c8e1cc4466d37757df3",
+   "docs_url": "https://github.com/eltociear/crate-audit/blob/cc462d57fa15ffa89bff2c8e1cc4466d37757df3/FINDINGS.md"
   },
   {
    "repo": "gha-audit",
@@ -208,7 +208,7 @@
     "dataset": "real compromised-action commits (2025-03 and 2026-03 incidents), fetched by SHA or from Software Heritage",
     "unit": "commits",
     "engines": "v0.1.0 (333f374) → v0.2.0 frozen in 64e593d",
-    "report_url": "https://github.com/eltociear/gha-audit/blob/a2a8e426939b05962375b4602fb56072bb8e9bf5/RECALL.md",
+    "report_url": "https://github.com/eltociear/gha-audit/blob/1b48153c6ca8909923d85bc9d215a993982663de/RECALL.md",
     "samples": 109,
     "distinct": 5,
     "splits": [
@@ -279,8 +279,8 @@
    ],
    "findings_date": "2026-11-26 (gha_audit.py 0.1.0, rules frozen 2818df6)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## The held-out false positive. Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "a2a8e426939b05962375b4602fb56072bb8e9bf5",
-   "docs_url": "https://github.com/eltociear/gha-audit/blob/a2a8e426939b05962375b4602fb56072bb8e9bf5/FINDINGS.md"
+   "docs_commit": "1b48153c6ca8909923d85bc9d215a993982663de",
+   "docs_url": "https://github.com/eltociear/gha-audit/blob/1b48153c6ca8909923d85bc9d215a993982663de/FINDINGS.md"
   },
   {
    "repo": "gomod-audit",
@@ -298,7 +298,7 @@
     "dataset": "reported malicious module versions as the Go proxy served them (research artifacts, Software Heritage, one live copy)",
     "unit": "modules",
     "engines": "0.1.0 (frozen 64d9d00) → 0.2.0 frozen in 7b0c7a5",
-    "report_url": "https://github.com/eltociear/gomod-audit/blob/1b0bae9add133bf67695b5e2a56ac9fc0b34d36f/RECALL.md",
+    "report_url": "https://github.com/eltociear/gomod-audit/blob/14244a288b596de5bf8882d67da5ca7d40e99dec/RECALL.md",
     "samples": null,
     "distinct": null,
     "splits": [
@@ -351,8 +351,8 @@
    ],
    "findings_date": "2026-11-27 (rules frozen 64d9d00)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much Go code runs at import time. Ranks 1-1,200 / 1,201-2,000 selected; 48 + 65 not on the proxy excluded -> 1,152 / 735 scanned. Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "1b0bae9add133bf67695b5e2a56ac9fc0b34d36f",
-   "docs_url": "https://github.com/eltociear/gomod-audit/blob/1b0bae9add133bf67695b5e2a56ac9fc0b34d36f/FINDINGS.md"
+   "docs_commit": "14244a288b596de5bf8882d67da5ca7d40e99dec",
+   "docs_url": "https://github.com/eltociear/gomod-audit/blob/14244a288b596de5bf8882d67da5ca7d40e99dec/FINDINGS.md"
   },
   {
    "repo": "hacs-audit",
@@ -375,8 +375,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen a582c96)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## Takeaways. AMBIGUOUS: held-out had 1 CRITICAL, described as an accurate pattern match with benign intent ('blind held-out number is 1 / 850 (0.12%), and 0 after human review'); counted here as 0 FP but heldout_highplus_count=1. Cal = 1,700 selected, 6 had nothing scannable -> 1,694.",
-   "docs_commit": "fb8c2f4236c6b0967a619648251aa199af3ab711",
-   "docs_url": "https://github.com/eltociear/hacs-audit/blob/fb8c2f4236c6b0967a619648251aa199af3ab711/FINDINGS.md"
+   "docs_commit": "a53b070e3110ac203c88f138ddfa49ad92f2719b",
+   "docs_url": "https://github.com/eltociear/hacs-audit/blob/a53b070e3110ac203c88f138ddfa49ad92f2719b/FINDINGS.md"
   },
   {
    "repo": "hf-code-audit",
@@ -399,8 +399,8 @@
    ],
    "findings_date": "2026-11-25/26",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## Cross-repo code. Held-out HIGH+ = 4 with frozen rules: 1 real, 3 FP. No context-blind baseline reported. Cal = top 1,000 (999 fetched).",
-   "docs_commit": "f5280ab571dcf9bfeafbbf7642528bd547fda11b",
-   "docs_url": "https://github.com/eltociear/hf-code-audit/blob/f5280ab571dcf9bfeafbbf7642528bd547fda11b/FINDINGS.md"
+   "docs_commit": "9dd0f93cf4804739b737b016b865bb846e26567f",
+   "docs_url": "https://github.com/eltociear/hf-code-audit/blob/9dd0f93cf4804739b737b016b865bb846e26567f/FINDINGS.md"
   },
   {
    "repo": "homebrew-audit",
@@ -424,8 +424,8 @@
    ],
    "findings_date": "2026-11-24 (core/cask HEADs)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ### 1. Quarantine stripping. No held-out split: official repos (8,742 core + 7,851 cask = 16,593) served as the tuning 'reference set'; 5,843 third-party files were the target scan (22,436 total). calibration_n = reference set.",
-   "docs_commit": "dbb8223fbc89ea2593c9427c1600a089ae1c6fc9",
-   "docs_url": "https://github.com/eltociear/homebrew-audit/blob/dbb8223fbc89ea2593c9427c1600a089ae1c6fc9/FINDINGS.md"
+   "docs_commit": "407851170142186eefe58d41dff0970c81b6a074",
+   "docs_url": "https://github.com/eltociear/homebrew-audit/blob/407851170142186eefe58d41dff0970c81b6a074/FINDINGS.md"
   },
   {
    "repo": "mcp-audit",
@@ -448,8 +448,8 @@
    ],
    "findings_date": "2026-11 edition (sample seed 20261125)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## The trust-posture finding, grown. No held-out split (single scan; calibrated on benign lines + canaries). naive_flag_rate is the pre-calibration engine rate, not a context-free baseline. FINDINGS says '19 attack canaries' but CANARIES list has 23 entries. Historical July 2026 section (196 servers) ignored.",
-   "docs_commit": "e266109dd05caca2ac657ff17c2c3fd6d2d806b5",
-   "docs_url": "https://github.com/eltociear/mcp-audit/blob/e266109dd05caca2ac657ff17c2c3fd6d2d806b5/FINDINGS.md"
+   "docs_commit": "2f29fa7d77adcdbb5df2cefa24e19387f7f885e3",
+   "docs_url": "https://github.com/eltociear/mcp-audit/blob/2f29fa7d77adcdbb5df2cefa24e19387f7f885e3/FINDINGS.md"
   },
   {
    "repo": "npm-audit",
@@ -467,7 +467,7 @@
     "dataset": "DataDog malicious-software-packages-dataset (npm, 2024-2026)",
     "unit": "distinct payloads (deduped)",
     "engines": "0.1.0 → rules frozen in a753143",
-    "report_url": "https://github.com/eltociear/npm-audit/blob/48b162181d147b0e5a1d7fe42037ed4e40ed5e3a/RECALL.md",
+    "report_url": "https://github.com/eltociear/npm-audit/blob/e22824bfeb02d1cb7460257afa69d31dff99fcd7/RECALL.md",
     "samples": 995,
     "distinct": 672,
     "splits": [
@@ -520,8 +520,8 @@
    ],
    "findings_date": "FINDINGS.md 2026-11-24/25; FINDINGS-n8n-node-red.md 2026-11-26 (frozen f16570f)",
    "source_notes": "Summed across disjoint sets: FINDINGS.md ## Method/Headline (cal 380, held-out 300) + FINDINGS-n8n-node-red.md ## Method/Headline (cal n8n 1,500 + Node-RED 1,490; held-out n8n 1,000 + Node-RED 977). Disjoint by construction within each report; overlap between the top-npm set and n8n/Node-RED sets not checked (presumed negligible). Held-out HIGH+ 1 + 8 are all true findings ('of which false 0'). Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "48b162181d147b0e5a1d7fe42037ed4e40ed5e3a",
-   "docs_url": "https://github.com/eltociear/npm-audit/blob/48b162181d147b0e5a1d7fe42037ed4e40ed5e3a/FINDINGS.md"
+   "docs_commit": "e22824bfeb02d1cb7460257afa69d31dff99fcd7",
+   "docs_url": "https://github.com/eltociear/npm-audit/blob/e22824bfeb02d1cb7460257afa69d31dff99fcd7/FINDINGS.md"
   },
   {
    "repo": "nuget-audit",
@@ -544,8 +544,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen 7efa571)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much code runs when you build. A 558-package build-heavy supplement (not held-out, context-blind 8 (1.4%)) is excluded from calibration_n; including it gives 2,058.",
-   "docs_commit": "71478165aa408a47cd806f00caa50e88cd0e0dd5",
-   "docs_url": "https://github.com/eltociear/nuget-audit/blob/71478165aa408a47cd806f00caa50e88cd0e0dd5/FINDINGS.md"
+   "docs_commit": "8c7d900d849a7760261df0e9076c9be6e2f9d261",
+   "docs_url": "https://github.com/eltociear/nuget-audit/blob/8c7d900d849a7760261df0e9076c9be6e2f9d261/FINDINGS.md"
   },
   {
    "repo": "obsidian-audit",
@@ -569,8 +569,8 @@
    ],
    "findings_date": "2026-11-24 (directory snapshot)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## Takeaways. 1,500 / 1,000 selected; 74 had no main.js -> 1,476 / 950 scanned.",
-   "docs_commit": "aae3b72e0e5607ccb9f09bae5504d1a6001324ff",
-   "docs_url": "https://github.com/eltociear/obsidian-audit/blob/aae3b72e0e5607ccb9f09bae5504d1a6001324ff/FINDINGS.md"
+   "docs_commit": "084ef7e5b398ea45b6a03924d84f3ef3c1907186",
+   "docs_url": "https://github.com/eltociear/obsidian-audit/blob/084ef7e5b398ea45b6a03924d84f3ef3c1907186/FINDINGS.md"
   },
   {
    "repo": "packagist-audit",
@@ -588,7 +588,7 @@
     "dataset": "real malicious Composer commits (2026 tag rewrites), fetched by commit from GitHub",
     "unit": "packages",
     "engines": "0.1.0 → 0.2.0 frozen in 36379de",
-    "report_url": "https://github.com/eltociear/packagist-audit/blob/88ef918099e40155bb28532a9956d00b3d6ed82b/RECALL.md",
+    "report_url": "https://github.com/eltociear/packagist-audit/blob/83f6dfba88d95d2353ddd9506205501e147bb7c2/RECALL.md",
     "samples": null,
     "distinct": null,
     "splits": [
@@ -641,8 +641,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen 719357f)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much of the top of Packagist runs without being called. Two naive baselines reported (39.0%/33.5% grep; 2.7%/4.0% regex pass). Calibration's remaining 1 HIGH+ is a correct behavioural hit. Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "88ef918099e40155bb28532a9956d00b3d6ed82b",
-   "docs_url": "https://github.com/eltociear/packagist-audit/blob/88ef918099e40155bb28532a9956d00b3d6ed82b/FINDINGS.md"
+   "docs_commit": "83f6dfba88d95d2353ddd9506205501e147bb7c2",
+   "docs_url": "https://github.com/eltociear/packagist-audit/blob/83f6dfba88d95d2353ddd9506205501e147bb7c2/FINDINGS.md"
   },
   {
    "repo": "pypi-audit",
@@ -660,7 +660,7 @@
     "dataset": "DataDog malicious-software-packages-dataset (PyPI, 2022-2026)",
     "unit": "distinct payloads (deduped)",
     "engines": "0.1.0 rules (with the 0.2.0 loader) → rules frozen in 45095b5",
-    "report_url": "https://github.com/eltociear/pypi-audit/blob/db15d27e3e4bca0b3fe5c5decfe48ea0cd59dee1/RECALL.md",
+    "report_url": "https://github.com/eltociear/pypi-audit/blob/3fe6914d8a249334c1c06b7aa210cabd524a9655/RECALL.md",
     "samples": 1000,
     "distinct": 518,
     "splits": [
@@ -715,8 +715,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen e07c4b5)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much of the top of PyPI runs code before you call it. Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "db15d27e3e4bca0b3fe5c5decfe48ea0cd59dee1",
-   "docs_url": "https://github.com/eltociear/pypi-audit/blob/db15d27e3e4bca0b3fe5c5decfe48ea0cd59dee1/FINDINGS.md"
+   "docs_commit": "3fe6914d8a249334c1c06b7aa210cabd524a9655",
+   "docs_url": "https://github.com/eltociear/pypi-audit/blob/3fe6914d8a249334c1c06b7aa210cabd524a9655/FINDINGS.md"
   },
   {
    "repo": "repo-trust-audit",
@@ -740,8 +740,8 @@
    ],
    "findings_date": "2026-11-25/26 (rules frozen 4f39c14)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## What popular repositories ship. Held-out HIGH+ hit's match was correct ('of which the match was wrong: 0'), so fp_count=0.",
-   "docs_commit": "54b583a28f21e80b6c6cc4ecf0a72c96b5004430",
-   "docs_url": "https://github.com/eltociear/repo-trust-audit/blob/54b583a28f21e80b6c6cc4ecf0a72c96b5004430/FINDINGS.md"
+   "docs_commit": "5174f90fda12cd18723ca057614a0e6e9fd0e03a",
+   "docs_url": "https://github.com/eltociear/repo-trust-audit/blob/5174f90fda12cd18723ca057614a0e6e9fd0e03a/FINDINGS.md"
   },
   {
    "repo": "rubygems-audit",
@@ -759,7 +759,7 @@
     "dataset": "extracted removed gems from public research datasets (leedyun/package, malcontent-samples)",
     "unit": "gems",
     "engines": "0.1.0 (frozen be74720) → 0.2.0 frozen in 6237532",
-    "report_url": "https://github.com/eltociear/rubygems-audit/blob/83cd004373705bad7d841dfb2df17ba5e87df7cb/RECALL.md",
+    "report_url": "https://github.com/eltociear/rubygems-audit/blob/61efd8e0b1b4745769ab69052c53136942aa873c/RECALL.md",
     "samples": null,
     "distinct": null,
     "splits": [
@@ -809,8 +809,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen c790673)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much of the top of rubygems.org runs code before you call it. Held-out hit = FP (rm -rf / in a doc string); final 0 not blind. Recall: RECALL.md (wave 5, 2026-11-27).",
-   "docs_commit": "83cd004373705bad7d841dfb2df17ba5e87df7cb",
-   "docs_url": "https://github.com/eltociear/rubygems-audit/blob/83cd004373705bad7d841dfb2df17ba5e87df7cb/FINDINGS.md"
+   "docs_commit": "61efd8e0b1b4745769ab69052c53136942aa873c",
+   "docs_url": "https://github.com/eltociear/rubygems-audit/blob/61efd8e0b1b4745769ab69052c53136942aa873c/FINDINGS.md"
   },
   {
    "repo": "terraform-audit",
@@ -833,8 +833,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen a78087e)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## How much of the registry runs code on your machine. Note the naive baseline counts MEDIUM+, not HIGH+.",
-   "docs_commit": "430f81b919e6395cf4b741112954d967f7849c36",
-   "docs_url": "https://github.com/eltociear/terraform-audit/blob/430f81b919e6395cf4b741112954d967f7849c36/FINDINGS.md"
+   "docs_commit": "75e992f12d0a449b43d37049fae85bcc0c4a2177",
+   "docs_url": "https://github.com/eltociear/terraform-audit/blob/75e992f12d0a449b43d37049fae85bcc0c4a2177/FINDINGS.md"
   },
   {
    "repo": "userscript-audit",
@@ -857,8 +857,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen 2b7de32)",
    "source_notes": "FINDINGS.md ## Method + ## Headline. Held-out = 400 random (ranks 1,501-2,400) + 150 newest + 150 recently updated.",
-   "docs_commit": "ffd6cf45762dfc5af24168875675315e4ddc6b75",
-   "docs_url": "https://github.com/eltociear/userscript-audit/blob/ffd6cf45762dfc5af24168875675315e4ddc6b75/FINDINGS.md"
+   "docs_commit": "64e9ebb02ac384162094fc7481b1c5b349a80e83",
+   "docs_url": "https://github.com/eltociear/userscript-audit/blob/64e9ebb02ac384162094fc7481b1c5b349a80e83/FINDINGS.md"
   },
   {
    "repo": "vimplugin-audit",
@@ -881,8 +881,8 @@
    ],
    "findings_date": "2026-11 edition (rules frozen 124accd)",
    "source_notes": "FINDINGS.md ## Method + ## Headline + ## Takeaways. Held-out 699 fetched, 698 scanned (1 timeout, reported incomplete). FP deliberately not re-tuned.",
-   "docs_commit": "c9ffd5b6af84f36398e601c8f3343b0bb91ab722",
-   "docs_url": "https://github.com/eltociear/vimplugin-audit/blob/c9ffd5b6af84f36398e601c8f3343b0bb91ab722/FINDINGS.md"
+   "docs_commit": "b9a0aca0781afff4a8d2aae0ae436a2879660fdb",
+   "docs_url": "https://github.com/eltociear/vimplugin-audit/blob/b9a0aca0781afff4a8d2aae0ae436a2879660fdb/FINDINGS.md"
   },
   {
    "repo": "vsix-audit",
@@ -902,7 +902,7 @@
     "dataset": "4 removed extensions archived by researchers + 20 own reconstructions + 17 third-party malicious samples",
     "unit": "extensions",
     "engines": "0.1.0 → 0.2.0 frozen in 5ed9763",
-    "report_url": "https://github.com/eltociear/vsix-audit/blob/6b5df487f40a706cc15d569f78feac40f2ea4e0b/FINDINGS.md",
+    "report_url": "https://github.com/eltociear/vsix-audit/blob/a1b9931817609f71bb7800001ed29debbe2d8c18/FINDINGS.md",
     "samples": null,
     "distinct": null,
     "splits": [
@@ -972,8 +972,8 @@
    ],
    "findings_date": "2026-11-27 (held-out 3 frozen 5ed9763)",
    "source_notes": "FINDINGS.md ## Update 2026-11-27 (v0.2.0): calibration = the original 950 IDs re-downloaded (937 scanned; held-out 1+2 were folded in); held-out = set 3 (893 scanned, frozen 5ed9763). v0.2.1 fixes after set 3 give 3 HIGH+ / 0 FP on the same 893 - not independent, not quoted.",
-   "docs_commit": "6b5df487f40a706cc15d569f78feac40f2ea4e0b",
-   "docs_url": "https://github.com/eltociear/vsix-audit/blob/6b5df487f40a706cc15d569f78feac40f2ea4e0b/FINDINGS.md",
+   "docs_commit": "a1b9931817609f71bb7800001ed29debbe2d8c18",
+   "docs_url": "https://github.com/eltociear/vsix-audit/blob/a1b9931817609f71bb7800001ed29debbe2d8c18/FINDINGS.md",
    "display": {
     "note": "vsix-audit's row is its fresh held-out set 3, scanned once with the frozen v0.2.0 engine (Open VSX ranks 946-1449 + VS Code Marketplace top). The v0.1.0 engine had 17/595 (2.9%) on held-out sets 1+2, all benign shapes; those sets were then folded into calibration."
    }
@@ -1000,8 +1000,8 @@
    ],
    "findings_date": "2026-11-25 (repo HEADs)",
    "source_notes": "FINDINGS.md ## Corpus + ## Method + ## Headline + ## What the scan found. AMBIGUOUS: cal = tuning half 49,318 Scoop + 8,236 winget; held-out = 49,891 Scoop + 8,266 winget (summed, disjoint by hash split). Held-out surfaced 'one more misfire class' (one app/manifest described) - count of affected manifests not stated; recorded as 1. No naive baseline and no per-half HIGH+ count reported; Chocolatey sets (1,277) were a separate second-source check.",
-   "docs_commit": "f018b8844c9efccc8a6162af2edfd6cc250956f6",
-   "docs_url": "https://github.com/eltociear/winpkg-audit/blob/f018b8844c9efccc8a6162af2edfd6cc250956f6/FINDINGS.md",
+   "docs_commit": "9bd7522677a681557f3228df70ee7e93790accf8",
+   "docs_url": "https://github.com/eltociear/winpkg-audit/blob/9bd7522677a681557f3228df70ee7e93790accf8/FINDINGS.md",
    "display": {
     "alerts": "not reported",
     "misfires": "1 class (count not reported)",
@@ -1029,8 +1029,8 @@
    ],
    "findings_date": "2026-11-26 (rules frozen f05c237)",
    "source_notes": "FINDINGS.md ## Method + ## Headline. Both held-out FPs were the php_drop rule.",
-   "docs_commit": "3c58fbeffbb5be7d8bea53975e9d1ea0fedf7b7f",
-   "docs_url": "https://github.com/eltociear/wordpress-audit/blob/3c58fbeffbb5be7d8bea53975e9d1ea0fedf7b7f/FINDINGS.md"
+   "docs_commit": "6e3c4490fc632e5c78b190d6bd11a0ad246765fb",
+   "docs_url": "https://github.com/eltociear/wordpress-audit/blob/6e3c4490fc632e5c78b190d6bd11a0ad246765fb/FINDINGS.md"
   }
  ],
  "totals": {

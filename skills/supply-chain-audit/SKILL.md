@@ -3,7 +3,7 @@ name: supply-chain-audit
 description: Checks third-party code for malware before it is installed, opened or run. Covers 24 ecosystems, including npm, PyPI, Rust, Go, Ruby, PHP and NuGet packages, GitHub Actions, Terraform modules, VS Code, browser and Obsidian extensions, Homebrew, Scoop, winget and AUR packages, MCP servers, Hugging Face model code, ComfyUI nodes and WordPress plugins. Use before adding a dependency, extension or plugin, when the user asks if one is safe or legitimate, when they cloned an unfamiliar repository, or after news of a supply-chain attack. Finds install scripts, credential theft, obfuscated loaders and backdoors that have no advisory yet. Not for known CVEs or for reviewing the user's own code.
 license: MIT
 compatibility: Python 3.9+, standard library only. Network is needed to scan something that is not on disk.
-allowed-tools: Read Grep Glob Bash(python3 *supply-chain-audit/scripts/sca.py *)
+allowed-tools: Read Grep Glob Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/sca.py" *)
 ---
 
 # Supply Chain Audit
@@ -54,7 +54,8 @@ not report them as checked. `sca.py help <ecosystem>` shows every option, includ
 what is already installed.
 
 Exit codes: `0` nothing HIGH or above, `2` HIGH or CRITICAL found, `1` an error. **`1` is not a
-pass**: say what could not be scanned.
+pass**: say what could not be scanned. Run the command on its own: a nonzero exit code is shown to you, and an added `; echo $?` only
+triggers a permission prompt.
 
 ## 2. Read and judge
 
@@ -74,3 +75,6 @@ Start with one verdict: **do not use**, **use with care** (name the risk), or **
 (name the exact version scanned). Give file and line for each finding that matters, and one line for
 false positives. Never write "safe": a static scan cannot prove it, and it does not see code fetched
 later or compiled binaries. Suggest pinning the exact version or commit you scanned.
+
+If the scan did not run, was denied or failed, the verdict is **not checked**. Say why, give the user the
+command, and do not fill the gap with what you remember about the project.

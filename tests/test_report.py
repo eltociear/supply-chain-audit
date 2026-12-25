@@ -225,6 +225,7 @@ class EndToEnd(unittest.TestCase):
         self.assertFalse(report["summary"]["failed"], "severity gate is separate from scanner health")
         self.assertEqual(report["summary"]["errors"], 1)
         self.assertEqual(sca._exit_code(report), 1)
+        self.assertIn("NOT A PASS", sca.to_text(report))
 
     def test_finding_beats_error(self):
         bad = sca.normalise("npm", {"target": "evil", "risk_level": "CRITICAL", "findings": [

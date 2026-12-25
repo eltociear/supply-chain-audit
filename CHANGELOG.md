@@ -50,6 +50,10 @@ Not on PyPI yet; install from the tag (see README).
   scanners: 41 alerts / 23 misfires on 16,809 never-seen packages.
 - Re-vendored all 24 scanners again: on their own they now exit 1, not 0, when a target could not be
   fetched or parsed. `sca` already did this.
+- `vsix --marketplace` and `--openvsx` scan the newest stable release, which is what VS Code installs.
+  They used to fetch a pre-release when the extension publishes them.
+- The summary line no longer ends in "pass" when something could not be scanned (the exit code was
+  already 1).
 - `sync.py --help` prints usage instead of syncing.
 
 ## [0.1.0] - 2026-11-27

@@ -869,7 +869,7 @@ def to_text(report, verbose=False):
     lines.append("")
     lines.append("%d result(s): %s | max %s | fail-on %s -> %s" % (
         s["results"], ", ".join("%d %s" % (v, k) for k, v in sorted(s["by_verdict"].items(), key=lambda kv: -RANK.get(kv[0], -1))),
-        s["max_severity"], s["fail_on"], "FAIL" if s["failed"] else "pass"))
+        s["max_severity"], s["fail_on"], {0: "pass", 1: "NOT A PASS (could not scan everything)", 2: "FAIL"}[_exit_code(report)]))
     return "\n".join(lines)
 
 

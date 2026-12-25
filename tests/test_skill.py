@@ -35,6 +35,14 @@ class SkillTest(unittest.TestCase):
         used = set(re.findall(r"`([a-z-]+) [^`]+`", table))
         self.assertEqual(used, set(sca.ADAPTERS))
 
+    def test_documented_commands_are_preapproved(self):
+        text = read("skills", "supply-chain-audit", "SKILL.md")
+        allowed = re.search(r'Bash\((python3 .*) \*\)', text).group(1)
+        commands = [x for x in text.splitlines() if x.startswith("python3 ")]
+        self.assertTrue(commands)
+        for c in commands:
+            self.assertTrue(c.startswith(allowed + " "), c)
+
     def test_versions_agree(self):
         plugin = json.loads(read("skills", "supply-chain-audit", ".claude-plugin", "plugin.json"))
         self.assertEqual(plugin["version"], sca.__version__)

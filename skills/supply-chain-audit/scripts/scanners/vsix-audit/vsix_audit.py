@@ -36,6 +36,7 @@ import gzip
 import io
 import json
 import os
+import platform
 import re
 try:
     import re._parser as _sre_parse  # 3.11+
@@ -48,7 +49,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 SCAN_EXT = (".js", ".cjs", ".mjs", ".jsx", ".ts", ".cts", ".mts", ".sh", ".ps1", ".bat", ".cmd",
             ".py", ".html", ".htm")
@@ -862,17 +863,64 @@ def split_id(spec):
     return pub, name, ver or "latest"
 
 
+def host_platform():
+    """VS Code's targetPlatform name for this machine, such as darwin-arm64."""
+    system = {"darwin": "darwin", "win32": "win32"}.get(sys.platform, "linux")
+    arm = platform.machine().lower() in ("arm64", "aarch64")
+    return system + ("-arm64" if arm else "-x64")
+
+
+def pick_release(versions):
+    """The version VS Code installs by default, from (version, is_prerelease, platform) tuples, newest
+    first: the newest stable one, or the newest pre-release when nothing stable exists. Among the
+    builds of that version, the one for this machine."""
+    if not versions:
+        raise ValueError("extension not found")
+    ver = next((v for v, pre, _ in versions if not pre), versions[0][0])
+    builds = [plat for v, _, plat in versions if v == ver]
+    host = host_platform()
+    return ver, next((x for x in (host, None, "universal") if x in builds), builds[0])
+
+
 def openvsx_url(spec):
     pub, name, ver = split_id(spec)
     base = "https://open-vsx.org/api/%s/%s" % (urllib.parse.quote(pub), urllib.parse.quote(name))
     meta = json.loads(_get(base if ver == "latest" else base + "/" + urllib.parse.quote(ver), timeout=60))
+    if ver == "latest" and meta.get("preRelease"):
+        query = "https://open-vsx.org/api/-/query?includeAllVersions=true&extensionId=" + urllib.parse.quote(pub + "." + name)
+        exts = json.loads(_get(query, timeout=60)).get("extensions") or []
+        stable = next((e for e in exts if not e.get("preRelease")), None)
+        if stable:
+            meta = json.loads(_get(base + "/" + urllib.parse.quote(stable["version"]), timeout=60))
     return meta["files"]["download"], "%s.%s@%s" % (pub, name, meta.get("version", ver))
+
+
+def marketplace_versions(pub, name):
+    body = {"filters": [{"criteria": [{"filterType": 7, "value": pub + "." + name}]}], "flags": 17}
+    req = urllib.request.Request(
+        "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery", data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "Accept": "application/json;api-version=7.2-preview.1",
+                 "User-Agent": "vsix-audit"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        exts = json.loads(resp.read(50000000))["results"][0]["extensions"]
+    out = []
+    for v in (exts[0]["versions"] if exts else []):
+        props = {p.get("key"): p.get("value") for p in v.get("properties") or []}
+        out.append((v["version"], props.get("Microsoft.VisualStudio.Code.PreRelease") == "true", v.get("targetPlatform")))
+    return out
 
 
 def marketplace_url(spec):
     pub, name, ver = split_id(spec)
-    return ("https://marketplace.visualstudio.com/_apis/public/gallery/publishers/%s/vsextensions/%s/%s/vspackage"
-            % (pub, name, ver)), "%s.%s@%s" % (pub, name, ver)
+    versions = marketplace_versions(pub, name)
+    if ver != "latest":
+        versions = [v for v in versions if v[0] == ver] or [(ver, False, None)]
+    ver, plat = pick_release(versions)
+    url = ("https://marketplace.visualstudio.com/_apis/public/gallery/publishers/%s/vsextensions/%s/%s/vspackage"
+           % (urllib.parse.quote(pub), urllib.parse.quote(name), urllib.parse.quote(ver)))
+    if plat and plat != "universal":
+        url += "?targetPlatform=" + urllib.parse.quote(plat)
+    return url, "%s.%s@%s%s" % (pub, name, ver, " (%s)" % plat if plat else "")
 
 
 def audit_url(url, label):

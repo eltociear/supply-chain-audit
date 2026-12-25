@@ -98,6 +98,10 @@ def main():
         (va.scan("const x = require('vscode')")["risk_level"] == "SAFE", "--text benign"),
         (va.split_id("ms-python.python@2024.1.0") == ("ms-python", "python", "2024.1.0"), "split versioned id"),
         (va.split_id("redhat.vscode-yaml") == ("redhat", "vscode-yaml", "latest"), "split bare id"),
+        (va.pick_release([("2.1.9", True, None), ("2.0.0", False, None)]) == ("2.0.0", None), "stable before pre-release"),
+        (va.pick_release([("2.1.9", True, None)]) == ("2.1.9", None), "pre-release when nothing is stable"),
+        (va.pick_release([("1.0", False, "x-other"), ("1.0", False, va.host_platform())])[1] == va.host_platform(),
+         "build for this machine"),
     ]
     for ok, label in checks:
         fails += not ok
