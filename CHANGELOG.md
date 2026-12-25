@@ -3,6 +3,16 @@
 All notable changes to supply-chain-audit (`sca`). Versions follow `sca.__version__`; the
 vendored scanners are pinned separately in [`scanners/VERSIONS.json`](scanners/VERSIONS.json).
 
+## [0.2.1] - 2026-12-26
+
+### Fixed
+- Every scanner run on its own on Windows, with its output piped to a file, an agent or a CI log, crashed at the
+  first finding and showed nothing (exit 1). Runs through `sca` were not affected, except for paths with characters
+  outside cp1252.
+
+### Added
+- Each scanner repository now runs its tests on Linux and Windows.
+
 ## [0.2.0] - 2026-12-25
 
 Not on PyPI yet; install from the tag (see README).

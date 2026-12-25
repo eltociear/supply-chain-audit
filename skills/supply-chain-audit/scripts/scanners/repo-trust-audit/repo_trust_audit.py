@@ -43,7 +43,7 @@ import time
 import urllib.parse
 import urllib.request
 
-__version__ = VERSION = "0.2.1"
+__version__ = VERSION = "0.2.2"
 SEV = ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
 SCORE = {"CRITICAL": 25, "HIGH": 15, "MEDIUM": 8, "LOW": 3, "INFO": 0}
 MAX_FILE = 2 * 1024 * 1024          # bytes read per surface file
@@ -1593,4 +1593,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

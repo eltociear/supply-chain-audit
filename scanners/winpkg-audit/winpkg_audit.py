@@ -44,7 +44,7 @@ import urllib.request
 import zipfile
 import zlib
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 MAX_READ = 4000000   # bytes read per manifest / script
 UA = {"User-Agent": "winpkg-audit/%s (github.com/eltociear/winpkg-audit)" % __version__}
 
@@ -1251,4 +1251,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

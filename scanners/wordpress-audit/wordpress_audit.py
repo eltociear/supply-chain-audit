@@ -50,7 +50,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 DOWNLOADS = "https://downloads.wordpress.org/plugin"
 API = "https://api.wordpress.org/plugins/info/1.2/"
@@ -1480,4 +1480,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

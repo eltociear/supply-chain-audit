@@ -55,7 +55,7 @@ try:  # Python 3.11+
 except ImportError:  # 3.9 / 3.10
     import sre_parse as _sre_parse
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 CODELOAD = os.environ.get("GHA_AUDIT_CODELOAD", "https://codeload.github.com").rstrip("/")
 MAX_FILE = 25000000      # bytes; ncc bundles are routinely 2-10 MB
@@ -1636,4 +1636,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

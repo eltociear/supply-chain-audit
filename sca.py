@@ -38,7 +38,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -962,7 +962,7 @@ def cmd_help(eco):
         return 0
     # mcp-audit has no --help: with no arguments it prints its usage
     args = [] if eco == "mcp" else ["--help"]
-    p = subprocess.run(_cmd(eco, args), capture_output=True, text=True, timeout=60)
+    p = subprocess.run(_cmd(eco, args), capture_output=True, encoding="utf-8", errors="replace", timeout=60)
     print(p.stdout or p.stderr)
     a = ADAPTERS[eco]
     print("sca adapter quirks for %s:" % a["repo"])
@@ -1029,6 +1029,9 @@ def cmd_one(eco, args, opts):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):  # a Windows pipe is cp1252: a non-Latin path would crash the report
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)

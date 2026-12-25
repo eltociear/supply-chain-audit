@@ -115,10 +115,45 @@ class SkillTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
 
+    def test_report_survives_a_windows_pipe(self):
+        """Python on Windows writes cp1252 to a pipe. The report must still arrive, icons and all."""
+        {target}
+        p = subprocess.run([sys.executable, os.path.join(ROOT, "{script}")] + target, capture_output=True,
+                           env=dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0"))
+        self.assertEqual(p.returncode, 2, p.stderr.decode("utf-8", "replace"))
+        self.assertTrue(p.stdout.decode("utf-8").strip())
+
 
 if __name__ == "__main__":
     unittest.main()
 '''
+
+# A known-bad fixture per repo, for the piped-output test. mcp-audit takes text, so its own list is used.
+FIXTURE = {
+    "aur-audit": "tests/canaries",
+    "blender-audit": "tests/fixtures/mal-env-exfil",
+    "browserext-audit": "tests/fixtures/mal-fb-token",
+    "comfyui-audit": "tests/fixtures/mal-miner",
+    "crate-audit": "tests/fixtures/mal-worm",
+    "gha-audit": "tests/fixtures/mal-py-env",
+    "gomod-audit": "tests/fixtures/mal-init-exfil",
+    "hacs-audit": "tests/fixtures/mal-miner",
+    "hf-code-audit": "tests/fixtures/mal-pip-git",
+    "homebrew-audit": "tests/canaries",
+    "npm-audit": "tests/fixtures/mal-worm",
+    "nuget-audit": "tests/fixtures/mal-worm",
+    "obsidian-audit": "tests/fixtures/mal-miner",
+    "packagist-audit": "tests/fixtures/mal-webshell",
+    "pypi-audit": "tests/fixtures/mal-clipper",
+    "repo-trust-audit": "tests/fixtures/mal-bidi",
+    "rubygems-audit": "tests/fixtures/mal-worm",
+    "terraform-audit": "tests/fixtures/mal-persist",
+    "userscript-audit": "tests/fixtures/mal-miner.user.js",
+    "vimplugin-audit": "tests/fixtures/mal-persistence",
+    "vsix-audit": "tests/fixtures/mal-wallet",
+    "winpkg-audit": "tests/canaries",
+    "wordpress-audit": "tests/fixtures/mal-mu-drop",
+}
 
 SECTION = '''## Use it from your coding agent
 
@@ -155,7 +190,9 @@ def generate(base, repo):
                               manual="\n".join("- " + m for m in manual), after=after))
     os.makedirs(os.path.join(top, "tests"), exist_ok=True)
     with open(os.path.join(top, "tests", "test_skill.py"), "w", encoding="utf-8") as fh:
-        fh.write(TEST.replace("{repo}", repo).replace("{script}", script))
+        target = ('target = [os.path.join(ROOT, *"%s".split("/"))]' % FIXTURE[repo] if repo in FIXTURE else
+                  "import test_family\n        target = list(test_family.MAL)")
+        fh.write(TEST.replace("{repo}", repo).replace("{script}", script).replace("{target}", target))
     readme = os.path.join(top, "README.md")
     with open(readme, encoding="utf-8") as fh:
         text = fh.read()

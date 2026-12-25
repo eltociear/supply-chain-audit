@@ -61,7 +61,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 EXT_API = os.environ.get("BLENDER_AUDIT_EXT_API", "https://extensions.blender.org/api/v1/extensions/")
 MAX_FILE = 2000000          # per .py / text file
@@ -1998,4 +1998,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

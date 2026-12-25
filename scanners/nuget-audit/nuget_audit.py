@@ -53,7 +53,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 FLAT = os.environ.get("NUGET_AUDIT_FLAT", "https://api.nuget.org/v3-flatcontainer").rstrip("/")
 MAX_FILE = 4000000      # bytes per text member; bigger is generated code - reported, not scanned
@@ -1534,4 +1534,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A Windows pipe is cp1252 by default: one icon would crash the run and lose the whole report.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())
